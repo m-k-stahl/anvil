@@ -23,6 +23,44 @@
   main { max-width: 560px; margin: 0 auto; padding: 20px 16px 96px; }
   a { color: inherit; }
 
+  /* Day banner: stays on screen on every page. */
+  .day {
+    position: sticky; top: 0; z-index: 3; margin: -20px -16px 16px;
+    padding: 12px 16px; background: #3a3f49; color: #fff;
+  }
+  .day.oh { background: #1f6fd6; color: #fff; }
+  .day.qc { background: #f5a623; color: #14161a; }
+  .day .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .day .name { font-size: 24px; font-weight: 750; letter-spacing: -0.01em; }
+  .day .since { font-size: 15px; font-weight: 600; }
+  .day button {
+    font: inherit; font-size: 16px; color: inherit; background: transparent;
+    border: 2px solid currentColor; border-radius: 999px; padding: 9px 16px; white-space: nowrap;
+  }
+  .day .choose { display: flex; gap: 10px; margin-top: 12px; }
+  .day .choose button { flex: 1; border-color: #fff; padding: 14px 10px; font-weight: 700; }
+  .day .choose .oh, .big .oh { background: #1f6fd6; color: #fff; }
+  .day .choose .qc, .big .qc { background: #f5a623; color: #14161a; }
+  .day.nudge { outline: 4px solid #fff; outline-offset: -4px; }
+
+  .big { display: grid; gap: 12px; margin-bottom: 10px; }
+  .big a { display: block; padding: 22px 18px; border-radius: 14px; text-decoration: none; }
+  .big b { display: block; font-size: 28px; letter-spacing: -0.02em; }
+  .big span { font-size: 16px; font-weight: 600; }
+
+  .chip { flex: 0 0 auto; font-size: 13px; font-weight: 700; border-radius: 6px; padding: 3px 8px; }
+  .chip.oh { background: #1f6fd6; color: #fff; }
+  .chip.qc { background: #f5a623; color: #14161a; }
+
+  .notday { border: 2px solid #ff6b5e; color: #ff8a7f; border-radius: 12px; padding: 14px;
+            font-size: 19px; font-weight: 700; margin: 0 0 12px; }
+  .hint { color: var(--dim); font-size: 16px; margin: 0; padding: 0 0 12px; border-bottom: 1px solid var(--line); }
+  .clearday {
+    display: block; width: 100%; margin: 0 0 14px; padding: 14px; font: inherit;
+    background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 12px;
+  }
+  .clearday.armed { background: #c93a2e; border-color: #c93a2e; color: #fff; font-weight: 700; }
+
   .back a {
     display: inline-block; padding: 10px 14px 10px 0; margin-top: -6px;
     color: var(--go); text-decoration: none; font-size: 17px;
@@ -98,6 +136,7 @@
     border-bottom: 1px solid var(--line);
   }
   .pick a .stat.done { color: var(--go); }
+  .pick a.off { color: var(--dim); }
   @media (prefers-reduced-motion: reduce) { .mark::after { transition: none; } }
 </style>
 </head>
@@ -116,6 +155,13 @@
 //   "-- Laminated card"    indented twice
 //   "@1"                   box 1 sits inside this one. The line ticks itself
 //                          when box 1 is complete; tapping it opens box 1.
+//
+// Day tags, at the very end of any line:
+//   "Wireless mouse"           packed on both days
+//   "Wireless mouse [OH]"      OH days only
+//   "Wireless mouse [ECCO]"    CV ECCO days only
+// Indented lines follow the tag of the line above them unless they carry
+// their own. "@4 [ECCO]" works too. The tag is not shown as text.
 // ---------------------------------------------------------------
 const BOXES = {
   oh: {
@@ -140,16 +186,19 @@ const BOXES = {
   },
   qc: {
     group: "Load-out",
-    name: "Quiz Code day load-out",
-    sub: "Quiz Code, ECCO and other QuizCode classes",
+    name: "CV ECCO day load-out",
+    sub: "CV ECCO and QuizCode classes",
     items: [
       "@t1",
-      "@3",
       "@4",
       "@5",
       "@6",
       "@7",
       "@10",
+      "Speaker snake bag (soft cable bag; container TBD, MS tests Fri 1 Jan)",
+      "- Speaker snake, left (25 ft, speaker cable and power)",
+      "- Speaker snake, right (25 ft, speaker cable and power)",
+      "Laerdal Annie (ACLS practice)",
     ]
   },
 
@@ -177,7 +226,6 @@ const BOXES = {
       "Bag for name badges",
       "Clipboards",
       "@3",
-      "@4",
     ]
   },
   t3: {
@@ -206,6 +254,8 @@ const BOXES = {
       "Potassium sorbate, bag",
       "Sodium benzoate, bag",
       "Kool-Aid, spare packets",
+      "Speaker snake, left (25 ft, speaker cable and power)",
+      "Speaker snake, right (25 ft, speaker cable and power)",
       "@11",
       "@12",
       "@13",
@@ -239,15 +289,15 @@ const BOXES = {
       "Ethernet cable bag",
       "- Assorted ethernet cables",
       "- USB-C to Ethernet adapters (2)",
-      "HDMI snake (pair of HDMI and pair of USB-C for monitors)",
+      "HDMI snake (pair of HDMI and pair of USB-C for monitors) [OH]",
       "Wireless keyboard",
       "- Spare batteries",
       "Wireless mouse",
       "- Spare battery",
       "Spare HDMI cables (2)",
       "USB cable, MacBook to Notepad ch 7/8",
-      "TP-Link TL-WR3002X (uplink only, no backup role)",
-      "ESP32 backup for bleed rig",
+      "TP-Link TL-WR3002X (uplink only, no backup role) [OH]",
+      "ESP32 backup for bleed rig [OH]",
       "Gaffer tape",
     ]
   },
@@ -267,8 +317,6 @@ const BOXES = {
     name: "Box 3 · Pacer, Printer and Router Kit",
     items: [
       "Thermal printer paper, rolls (2)",
-      "Nighthawk router",
-      "- Power cord",
       "Spare NFC reader",
       "Android tablet",
       "NFC cards bag (printer)",
@@ -283,12 +331,9 @@ const BOXES = {
   },
   4: {
     name: "Box 4 · Power Kit",
-    sub: "The one power kit for OH, Quiz Code and ECCO days",
+    sub: "CV ECCO days only · table power for CardShark",
     items: [
-      "Extension cords, assorted",
-      "USB power supplies (4)",
-      "USB-C cords, assorted",
-      "USB-Lightning cords, assorted",
+      "Table power cables (CardShark)",
     ]
   },
   5: {
@@ -301,6 +346,8 @@ const BOXES = {
       "Bag of chips",
       "Instruction pack",
       "Table stands",
+      "Nighthawk router",
+      "- Power cord",
     ]
   },
   6: {
@@ -319,9 +366,9 @@ const BOXES = {
       "- Charger and cable",
       "- Links preset in Bookmark Ninja",
       "- Firefox \"Sim Day\" bookmarks folder present and current",
-      "iPad Pro 10 (SimBleed)",
+      "iPad Pro 10 (SimBleed) [OH]",
       "- Charger and USB-C cable",
-      "iPad Pro 12.9 (backup)",
+      "iPad Pro 12.9 (backup) [OH]",
       "- Charger and USB-C cable",
       "MacBook Pro M1 13\" (Sound Control) with charger",
       "Stream Deck",
@@ -425,11 +472,19 @@ const ALIASES = {
 };
 // ---------------------------------------------------------------
 
-// Ticks are saved on this phone, per box, and expire 48 hours after the last
-// tap on that box. "Clear every box" on a load-out list wipes them all at
-// once, for packing up at the end of class.
-const PREFIX = "anvil-kit-box-";
-const EXPIRE_MS = 48 * 60 * 60 * 1000;
+// The two packing days. The key is the load-out's key (and its card), the tag
+// is what goes in brackets on a line in the edit block.
+const DAYS = {
+  oh: { name: "OH day", tag: "OH" },
+  qc: { name: "CV ECCO day", tag: "ECCO" },
+};
+
+// Ticks are saved on this phone, per day and per box, and stay until cleared.
+// "Clear every box" on a load-out wipes that day's ticks and no others.
+const PREFIX = "anvil-kit-";
+const DAY_KEY = PREFIX + "active-day";
+const tickKey = (day, boxId) => PREFIX + day + "-box-" + boxId;
+const sinceKey = day => PREFIX + day + "-since";
 const GROUPS = ["Load-out", "Totes", "Boxes"];
 
 const app = document.getElementById("app");
@@ -444,166 +499,249 @@ function esc(s) {
   return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 }
 
-// Each item becomes {key, label, depth} or {ref, depth}. Ticks are stored by
-// the item's text (numbered if the same text repeats), so reordering the list
-// never moves a tick onto the wrong item.
-function parse(boxId) {
-  const seen = {};
-  return BOXES[boxId].items.map(raw => {
-    const depth = (raw.match(/^-+/) || [""])[0].length;
-    const text = raw.replace(/^-+\s*/, "");
-    if (text.startsWith("@")) return { ref: text.slice(1), depth: depth };
-    seen[text] = (seen[text] || 0) + 1;
-    return { key: text + "#" + seen[text], label: text, depth: depth };
-  });
+// Storage, with a stand-in for when the browser refuses it.
+function load(key) {
+  try { return JSON.parse(localStorage.getItem(key)); }
+  catch (e) { return key in mem ? mem[key] : null; }
 }
-
-function readTicks(boxId) {
-  let saved = null;
-  try { saved = JSON.parse(localStorage.getItem(PREFIX + boxId)); }
-  catch (e) { saved = mem[boxId] || null; }
-  if (!saved || Date.now() - saved.t > EXPIRE_MS) return [];
-  return saved.on || [];
-}
-
-function writeTicks(boxId, on) {
-  const val = { t: Date.now(), on: on };
-  mem[boxId] = on.length ? val : null;
+function save(key, val) {   // null removes
+  if (val === null) delete mem[key]; else mem[key] = val;
   try {
-    if (on.length) localStorage.setItem(PREFIX + boxId, JSON.stringify(val));
-    else localStorage.removeItem(PREFIX + boxId);
+    if (val === null) localStorage.removeItem(key);
+    else localStorage.setItem(key, JSON.stringify(val));
   } catch (e) {}
 }
 
-function clearAll() {
-  Object.keys(BOXES).forEach(k => writeTicks(k, []));
+// The day being packed, or null. A load-out page is always its own day.
+function activeDay() {
+  if (DAYS[id]) return id;
+  const d = load(DAY_KEY);
+  return DAYS[d] ? d : null;
 }
 
-// Counts every tickable thing inside a box, following boxes inside boxes.
-function count(boxId, path) {
+// Each item becomes {key, label, depth, day} or {ref, depth, day}; day is set
+// only on a line tagged for one day. With a day given, the other day's lines
+// are left out. Ticks are stored by the item's text (numbered if the same text
+// repeats, counted before any line is left out), so reordering or tagging the
+// list never moves a tick onto the wrong item.
+function parse(boxId, day) {
+  const seen = {}, tags = [];
+  return BOXES[boxId].items.map(raw => {
+    const depth = (raw.match(/^-+/) || [""])[0].length;
+    let text = raw.replace(/^-+\s*/, ""), own = null;
+    Object.keys(DAYS).forEach(d => {
+      const end = " [" + DAYS[d].tag + "]";
+      if (text.endsWith(end)) { own = d; text = text.slice(0, -end.length); }
+    });
+    tags.length = Math.min(tags.length, depth);
+    const only = own || tags.filter(Boolean).pop() || null;
+    tags[depth] = only;
+    if (text.startsWith("@")) return { ref: text.slice(1), depth: depth, day: only };
+    seen[text] = (seen[text] || 0) + 1;
+    return { key: text + "#" + seen[text], label: text, depth: depth, day: only };
+  }).filter(it => !day || !it.day || it.day === day);
+}
+
+function readTicks(day, boxId) {
+  return load(tickKey(day, boxId)) || [];
+}
+
+function writeTicks(day, boxId, on) {
+  save(tickKey(day, boxId), on.length ? on : null);
+  const any = Object.keys(BOXES).some(k => readTicks(day, k).length);
+  if (!any) save(sinceKey(day), null);
+  else if (!load(sinceKey(day))) save(sinceKey(day), Date.now());
+}
+
+function clearDay(day) {
+  Object.keys(BOXES).forEach(k => save(tickKey(day, k), null));
+  save(sinceKey(day), null);
+}
+
+// "Packing since Tue 5 Jan", or nothing if that day has no ticks.
+function sinceText(day) {
+  const t = load(sinceKey(day));
+  if (!t) return "";
+  const d = new Date(t);
+  return "Packing since " +
+    ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][d.getDay()] + " " + d.getDate() + " " +
+    ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][d.getMonth()];
+}
+
+// Counts every tickable thing inside a box for one day, following boxes
+// inside boxes.
+function count(boxId, day, path) {
   path = path || [];
   const r = { total: 0, left: 0, touched: false };
   if (!BOXES[boxId] || path.includes(boxId)) return r;
-  const on = readTicks(boxId);
-  if (on.length) r.touched = true;
-  parse(boxId).forEach(it => {
+  const on = readTicks(day, boxId);
+  parse(boxId, day).forEach(it => {
     if (it.ref) {
-      const c = count(it.ref, path.concat(boxId));
+      const c = count(it.ref, day, path.concat(boxId));
       r.total += c.total; r.left += c.left; r.touched = r.touched || c.touched;
     } else {
       r.total++;
-      if (!on.includes(it.key)) r.left++;
+      if (on.includes(it.key)) r.touched = true; else r.left++;
     }
   });
   return r;
 }
 
 function statusText(c) {
-  if (c.total && c.left === 0) return "complete";
+  if (c.left === 0) return c.total ? "complete" : "nothing to pack";
   if (!c.touched) return "not checked";
   return c.left + " left";
 }
 
-// The tote (not the load-out list) a box is packed in, if any.
-function packedIn(boxId) {
-  return Object.keys(BOXES).find(k =>
-    BOXES[k].group !== "Load-out" && parse(k).some(it => it.ref === boxId));
-}
-
-// Inside one load-out, the container that directly holds a box, or null if
-// that load-out does not take the box at all.
-function holderIn(rootId, boxId, path) {
+// Inside one load-out, the container that directly holds a box on that day,
+// or null if that load-out does not take the box at all.
+function holderIn(day, boxId, rootId, path) {
+  rootId = rootId || day;
   path = path || [];
   if (!BOXES[rootId] || path.includes(rootId)) return null;
-  const refs = parse(rootId).filter(it => it.ref).map(it => it.ref);
+  const refs = parse(rootId, day).filter(it => it.ref).map(it => it.ref);
   if (refs.includes(boxId)) return rootId;
   for (const r of refs) {
-    const h = holderIn(r, boxId, path.concat(rootId));
+    const h = holderIn(day, boxId, r, path.concat(rootId));
     if (h) return h;
   }
   return null;
 }
 
-// Where a box travels, as shown under its name. A box can sit in a tote on
-// one load-out and travel loose on another (Box 3 is in Tote 2 on OH days
-// and loose on Quiz Code days), so each load-out that takes it is asked.
-// Same place on every load-out: "Packed in Tote 1", or nothing if loose.
-// Different places: one entry per load-out, e.g. "OH day: in Tote 2".
-function placement(boxId) {
+const onDay = (day, boxId) => boxId === day || !!holderIn(day, boxId);
+
+// Where a box travels, as shown under its name. With a day chosen, that day
+// only: "Packed in Tote 2", or nothing if loose. With no day chosen, one entry
+// per day that takes it: "OH day: in Tote 2 · CV ECCO day: loose".
+function placement(boxId, day) {
+  if (DAYS[boxId]) return "";
   const link = k => '<a href="?b=' + encodeURIComponent(k) + '">' + esc(BOXES[k].name) + '</a>';
-  const isLoadout = k => BOXES[k].group === "Load-out";
-  const per = Object.keys(BOXES).filter(isLoadout)
-    .map(L => ({ L: L, h: holderIn(L, boxId) }))
-    .filter(p => p.h);
-  if (!per.length) {
-    const parent = packedIn(boxId);
-    return parent ? "Packed in " + link(parent) : "";
+  if (day) {
+    const h = holderIn(day, boxId);
+    return h && h !== day ? "Packed in " + link(h) : "";
   }
-  const where = per.map(p => isLoadout(p.h) ? "loose" : p.h);
-  if (where.every(w => w === where[0])) {
-    return where[0] === "loose" ? "" : "Packed in " + link(where[0]);
+  return Object.keys(DAYS).map(d => {
+    const h = holderIn(d, boxId);
+    return h && DAYS[d].name + ": " + (h === d ? "loose" : "in " + link(h));
+  }).filter(Boolean).join(" · ");
+}
+
+const chip = d => '<span class="chip ' + d + '">' + esc(DAYS[d].tag) + '</span>';
+
+let choosing = false;   // "Change day" is open
+
+// The banner on every page. Main page with no day: the two large buttons under
+// it do the choosing, so the banner carries none of its own.
+function banner(day) {
+  const buttons = '<div class="choose">' + Object.keys(DAYS).map(d =>
+    '<button class="' + d + '" data-day="' + d + '">' + esc(DAYS[d].name) + '</button>').join("") + '</div>';
+  if (!day) {
+    return '<div class="day" id="day"><div class="name">No day chosen</div>' + (BOXES[id] ? buttons : "") + '</div>';
   }
-  return per.map((p, i) =>
-    esc(BOXES[p.L].name.replace(/ load-out$/, "")) + ": " +
-    (where[i] === "loose" ? "loose" : "in " + link(where[i]))
-  ).join(" · ");
+  const since = DAYS[id] ? sinceText(day) : "";
+  return '<div class="day ' + day + '" id="day"><div class="row"><div><div class="name">' + esc(DAYS[day].name) + '</div>' +
+    (since ? '<div class="since">' + since + '</div>' : '') + '</div>' +
+    '<button id="change" aria-expanded="' + choosing + '">Change day</button></div>' +
+    (choosing ? buttons : "") + '</div>';
+}
+
+function wireBanner() {
+  const el = document.getElementById("day");
+  el.addEventListener("click", e => {
+    if (e.target.id === "change") { choosing = !choosing; render(); return; }
+    const d = e.target.dataset.day;
+    if (!d) return;
+    choosing = false;
+    save(DAY_KEY, d);
+    if (DAYS[id] && d !== id) location.href = "?b=" + d;   // the other load-out
+    else render();
+  });
+  // The count sticks just under the banner.
+  const tally = document.querySelector(".tally");
+  if (tally) tally.style.top = el.offsetHeight + "px";
 }
 
 function renderPicker() {
-  app.innerHTML =
-    '<header><h1 class="boxname">All boxes</h1>' +
-    '<p class="boxmeta">Pick a load-out list, tote or box.</p></header>' +
+  const day = activeDay();
+  app.innerHTML = banner(day) +
+    '<header><h1 class="boxname">What are you packing for?</h1></header>' +
+    '<div class="big">' + Object.keys(DAYS).map(d =>
+      '<a class="' + d + '" href="?b=' + d + '"><b>' + esc(DAYS[d].name) + '</b><span>' +
+      [statusText(count(d, d)), sinceText(d)].filter(Boolean).join(" · ") + '</span></a>').join("") + '</div>' +
     '<div class="pick">' +
     GROUPS.map(g =>
       '<h2>' + g + '</h2>' +
       Object.keys(BOXES).filter(k => (BOXES[k].group || "Boxes") === g).map(k => {
-        const s = statusText(count(k));
-        return '<a href="?b=' + encodeURIComponent(k) + '"><span>' + esc(BOXES[k].name) + '</span>' +
-          '<span class="stat' + (s === "complete" ? " done" : "") + '">' + s + '</span></a>';
+        const d = DAYS[k] ? k : day;
+        let off = false, stat;
+        if (!d) {
+          const takes = Object.keys(DAYS).filter(x => onDay(x, k));
+          stat = takes.length === 1 ? chip(takes[0]) : "";
+        } else if (!onDay(d, k)) {
+          off = true;
+          stat = '<span class="stat">not on ' + esc(DAYS[d].name) + '</span>';
+        } else {
+          const s = statusText(count(k, d));
+          stat = '<span class="stat' + (s === "complete" ? " done" : "") + '">' + s + '</span>';
+        }
+        return '<a' + (off ? ' class="off"' : '') + ' href="?b=' + encodeURIComponent(k) + '"><span>' +
+          esc(BOXES[k].name) + '</span>' + stat + '</a>';
       }).join("")
     ).join("") +
     '</div>';
+  wireBanner();
 }
 
 function renderBox() {
   const box = BOXES[id];
-  const items = parse(id);
-  const on = readTicks(id);
-  const isLoadout = box.group === "Load-out";
-  const place = placement(id);
-  const c = count(id);
+  const day = activeDay();
+  const items = parse(id, day);
+  const on = day ? readTicks(day, id) : [];
+  const isLoadout = !!DAYS[id];
+  const place = placement(id, day);
 
   const meta = [];
   if (box.sub) meta.push(esc(box.sub));
   if (place) meta.push(place);
 
-  app.innerHTML =
+  let top;
+  if (!day) {
+    top = '<p class="hint">Every line for both days. Choose a day above to start ticking.</p>';
+  } else if (!onDay(day, id)) {
+    top = '<p class="notday">Not packed on ' + esc(DAYS[day].name) + '</p>';
+  } else {
+    const c = count(id, day);
+    top = '<div class="tally' + (c.left === 0 ? " done" : "") + '">' +
+      (c.left === 0
+        ? (c.total ? "<b>Complete</b><span>" + c.total + " of " + c.total + "</span>" : "<b>Nothing to pack</b>")
+        : "<b>" + c.left + "</b><span>still to find</span>") +
+      '</div>';
+  }
+
+  app.innerHTML = banner(day) +
     '<nav class="back"><a href="' + esc(location.pathname) + '">‹ All boxes</a></nav>' +
     '<header><h1 class="boxname">' + esc(box.name) + '</h1>' +
     (meta.length ? '<p class="boxmeta">' + meta.join(" · ") + '</p>' : '') + '</header>' +
-    '<div class="tally' + (c.left === 0 ? " done" : "") + '">' +
-    (c.left === 0
-      ? "<b>Complete</b><span>" + c.total + " of " + c.total + "</span>"
-      : "<b>" + c.left + "</b><span>still to find</span>") +
-    '</div>' +
+    (isLoadout ? '<button class="clearday" id="clearday">Clear every box</button>' : '') +
+    top +
     '<ul id="list">' +
     items.map((it, i) => {
       const d = it.depth ? " d" + Math.min(it.depth, 2) : "";
+      const mark = !day && it.day ? chip(it.day) : "";
       if (it.ref) {
         const child = BOXES[it.ref];
         if (!child) return '<li class="ref' + d + '"><span class="mark"></span><span class="label">Unknown box: ' + esc(it.ref) + '</span></li>';
-        const s = statusText(count(it.ref));
+        const s = day ? statusText(count(it.ref, day)) : "";
         return '<li tabindex="0" class="ref' + d + (s === "complete" ? " on" : "") + '" data-ref="' + esc(it.ref) + '">' +
-          '<span class="mark"></span><span class="label">' + esc(child.name) + '</span>' +
+          '<span class="mark"></span><span class="label">' + esc(child.name) + '</span>' + mark +
           '<span class="stat' + (s.endsWith("left") ? " left" : "") + '">' + s + '</span><span class="go">›</span></li>';
       }
       return '<li tabindex="0" class="' + d.trim() + (on.includes(it.key) ? " on" : "") + '" data-i="' + i + '">' +
-        '<span class="mark"></span><span class="label">' + esc(it.label) + '</span></li>';
+        '<span class="mark"></span><span class="label">' + esc(it.label) + '</span>' + mark + '</li>';
     }).join("") +
     '</ul>' +
-    (isLoadout
-      ? '<button class="reset" id="reset">Clear every box</button>'
-      : '<button class="reset" id="reset">Start over</button>');
+    (day && !isLoadout ? '<button class="reset" id="reset">Start over</button>' : '');
+  wireBanner();
 
   const list = document.getElementById("list");
 
@@ -611,10 +749,14 @@ function renderBox() {
     if (!li) return;
     if (li.dataset.ref) { location.href = "?b=" + encodeURIComponent(li.dataset.ref); return; }
     if (li.dataset.i === undefined) return;
+    if (!day) {   // a tick belongs to a day, so ask for one first
+      document.getElementById("day").classList.add("nudge");
+      return;
+    }
     const i = li.dataset.i;
     const key = items[i].key;
-    const now = readTicks(id);
-    writeTicks(id, now.includes(key) ? now.filter(k => k !== key) : now.concat(key));
+    const now = readTicks(day, id);
+    writeTicks(day, id, now.includes(key) ? now.filter(k => k !== key) : now.concat(key));
     render();
     if (fromKeyboard) {
       const again = document.querySelector('li[data-i="' + i + '"]');
@@ -626,14 +768,20 @@ function renderBox() {
   list.addEventListener("keydown", e => {
     if (e.key === "Enter" || e.key === " ") { e.preventDefault(); act(e.target.closest("li"), true); }
   });
-  document.getElementById("reset").addEventListener("click", () => {
-    if (isLoadout) {
-      if (!confirm("Clear the ticks on every box and tote? Do this before packing up at the end of class.")) return;
-      clearAll();
-    } else {
-      writeTicks(id, []);
-    }
-    render();
+
+  const reset = document.getElementById("reset");
+  if (reset) reset.addEventListener("click", () => { writeTicks(day, id, []); render(); });
+
+  // Two taps to clear a whole day. The first arms it for five seconds.
+  const clear = document.getElementById("clearday");
+  if (clear) clear.addEventListener("click", () => {
+    if (clear.classList.contains("armed")) { clearDay(day); render(); return; }
+    clear.classList.add("armed");
+    clear.textContent = "Tap again to clear " + DAYS[day].name;
+    setTimeout(() => {
+      clear.classList.remove("armed");
+      clear.textContent = "Clear every box";
+    }, 5000);
   });
 }
 
@@ -641,13 +789,20 @@ function render() {
   if (BOXES[id]) renderBox(); else renderPicker();
 }
 
+// Shown on screen: a load-out page makes its own day the active one.
+function show() {
+  if (document.hidden) return;
+  if (DAYS[id]) save(DAY_KEY, id);
+  render();
+}
+
 // Redraw when coming back to this page: from another box, from another tab,
 // or after ticks change in another tab. Keeps tote and load-out lines current.
-window.addEventListener("pageshow", render);
+window.addEventListener("pageshow", show);
 window.addEventListener("storage", render);
-document.addEventListener("visibilitychange", () => { if (!document.hidden) render(); });
+document.addEventListener("visibilitychange", show);
 
-render();
+show();
 </script>
 </body>
 </html>
