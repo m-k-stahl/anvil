@@ -32,11 +32,11 @@ off the URL, `https://m-k-stahl.github.io/anvil/kit/?b=` plus the key:
 | --- | --- | --- |
 | OH day load-out | `oh` | `.../anvil/kit/?b=oh` |
 | CV ECCO day load-out | `qc` | `.../anvil/kit/?b=qc` |
-| Tote 1 (Anvil Rack, Boxes 1 and 2) | `t1` | `.../anvil/kit/?b=t1` |
-| Tote 2 (Print Rack, panels, Box 3) | `t2` | `.../anvil/kit/?b=t2` |
-| Tote 3 (clinical supplies, Boxes 11, 12 and 13) | `t3` | `.../anvil/kit/?b=t3` |
+| Tote 1 (Anvil Rack, display panels, Box 1) | `t1` | `.../anvil/kit/?b=t1` |
+| Tote 2 (Box 2; OH: Print Rack, Box 3; CV ECCO: Boxes 4, 5 and 14) | `t2` | `.../anvil/kit/?b=t2` |
+| Tote 3 (clinical supplies, Boxes 4, 11, 12 and 13) | `t3` | `.../anvil/kit/?b=t3` |
 | Tote 4 (wet side, the grey tote of liquids inside) | `t4` | `.../anvil/kit/?b=t4` |
-| Box 1 to Box 13 | `1` to `13` | `.../anvil/kit/?b=1` and so on |
+| Box 1 to Box 14 | `1` to `14` | `.../anvil/kit/?b=1` and so on |
 
 `?b=grey` still opens Tote 4, for a card written before the grey tote moved
 inside it.
@@ -60,8 +60,10 @@ Item lines:
 - `"@1"` means Box 1 is packed inside this one. That line ticks itself when Box 1
   is complete, and tapping it opens Box 1. Box 1's own page then says which tote
   it is packed in. This is how totes hold boxes, and how a load-out list holds
-  totes. A box that is in a tote on one load-out and loose on another says so
-  for each.
+  totes. A box can ride in a different tote on each day: give it an `@` line in
+  both. Its page names the tote for the day chosen, or both ("Tote 3 on OH day ·
+  Tote 2 on CV ECCO day") when no day is. Never list one box in two places on
+  the same day, or it counts twice.
 - `"Wireless mouse [OH]"` travels on OH days only, `"[ECCO]"` on CV ECCO days
   only, and no tag means both. The tag goes at the very end of the line. Indented
   lines follow the line above them unless they carry their own tag. Tags work on

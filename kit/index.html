@@ -162,6 +162,10 @@
 //   "Wireless mouse [ECCO]"    CV ECCO days only
 // Indented lines follow the tag of the line above them unless they carry
 // their own. "@4 [ECCO]" works too. The tag is not shown as text.
+//
+// A box can ride in a different tote on each day: give it an "@" line in both
+// totes, each on its own day. A line with no tag goes on the days its tote goes.
+// Never list one box in two places on the same day; it would count twice.
 // ---------------------------------------------------------------
 const BOXES = {
   oh: {
@@ -190,14 +194,10 @@ const BOXES = {
     sub: "CV ECCO and QuizCode classes",
     items: [
       "@t1",
-      "@4",
-      "@5",
+      "@t2",
       "@6",
       "@7",
       "@10",
-      "Speaker snake bag (soft cable bag; container TBD, MS tests Fri 1 Jan)",
-      "- Speaker snake, left (25 ft, speaker cable and power)",
-      "- Speaker snake, right (25 ft, speaker cable and power)",
       "Laerdal Annie (ACLS practice)",
     ]
   },
@@ -208,12 +208,8 @@ const BOXES = {
     sub: "Yellow lid",
     items: [
       "Anvil Rack",
-      "Orange extension cord (heavy duty, for the power strip)",
-      "Belkin power strip",
-      "15x18 self-stick easel pads",
-      "Bleed-free markers",
+      "InnoView INVPM406 display panels (2) [OH]",
       "@1",
-      "@2",
     ]
   },
   t2: {
@@ -221,11 +217,17 @@ const BOXES = {
     name: "Tote 2",
     sub: "Yellow lid",
     items: [
-      "Print Rack",
-      "InnoView INVPM406 display panels (2)",
+      "Print Rack [OH]",
+      "Clipboards [OH]",
+      "15x18 self-stick easel pads [OH]",
       "Bag for name badges",
-      "Clipboards",
-      "@3",
+      "Dell laptop (sim EMR), no case, stands on its side beside the print rack [OH]",
+      "- Power adapter",
+      "@2",
+      "@3 [OH]",
+      "@4 [ECCO]",
+      "@5 [ECCO]",
+      "@14 [ECCO]",
     ]
   },
   t3: {
@@ -239,7 +241,6 @@ const BOXES = {
       "Ballard",
       "Ventilator tubing",
       "Urometer and tubing",
-      "Pacer connector wire",
       "Sternal dressing",
       "Chest tube dressing",
       "Central line/Swan dressing",
@@ -254,8 +255,7 @@ const BOXES = {
       "Potassium sorbate, bag",
       "Sodium benzoate, bag",
       "Kool-Aid, spare packets",
-      "Speaker snake, left (25 ft, speaker cable and power)",
-      "Speaker snake, right (25 ft, speaker cable and power)",
+      "@4",
       "@11",
       "@12",
       "@13",
@@ -283,63 +283,70 @@ const BOXES = {
   },
 
   1: {
-    name: "Box 1 · Forge Kit",
-    sub: "Network and console",
+    name: "Box 1 · Forge Box",
+    sub: "19 qt · both days",
     items: [
-      "Ethernet cable bag",
-      "- Assorted ethernet cables",
-      "- USB-C to Ethernet adapters (2)",
-      "HDMI snake (pair of HDMI and pair of USB-C for monitors) [OH]",
-      "Wireless keyboard",
-      "- Spare batteries",
-      "Wireless mouse",
-      "- Spare battery",
-      "Spare HDMI cables (2)",
-      "USB cable, MacBook to Notepad ch 7/8",
-      "TP-Link TL-WR3002X (uplink only, no backup role) [OH]",
-      "ESP32 backup for bleed rig [OH]",
-      "Gaffer tape",
+      "Speaker snake, left (25 ft, speaker cable and power)",
+      "Speaker snake, right (25 ft, speaker cable and power)",
+      "Spare cable bag",
+      "- Spare ethernet cables",
+      "- Spare HDMI cables",
+      "- Spare USB-C cables",
+      "HDMI snake for the monitors (pair of HDMI and pair of USB-C) [OH]",
+      "Alarm button bag",
+      "- USB button for alarm cancel",
+      "- USB extension cord",
+      "- Mouse for the EMR laptop [OH]",
+      "Spare USB power bag",
+      "- USB power supply, spare",
+      "- USB-C cords",
+      "- USB-Lightning cords",
     ]
   },
   2: {
-    name: "Box 2 · Mixer Kit",
-    sub: "Mixer and accessories",
+    name: "Box 2 · Mixer Box",
+    sub: "both days",
     items: [
       "Mixer",
-      "Mixer power supply",
-      "Audio snake (4 XLR to TRS)",
-      "Speaker cables (two long and two short)",
-      "USB button for alarm cancel",
-      "- USB extension cord",
+      "- Power adapter",
+      "Audio snake, mixer to forge",
+      "USB cable, MacBook to mixer ch 7/8",
+      "Spare HDMI cables (2)",
+      "Ethernet cable, M4 MacBook",
+      "Ethernet cable, sound control MacBook",
+      "USB-C and USB ethernet adapters",
+      "Wireless keyboard",
+      "Wireless mouse",
+      "Spare batteries",
+      "Medtronic 5388 (demonstration only) [OH]",
     ]
   },
   3: {
-    name: "Box 3 · Pacer and Printer Kit",
+    name: "Box 3 · Phone and Pacer Box",
+    sub: "OH days only",
     items: [
       "Thermal printer paper, rolls (2)",
-      "Spare NFC reader",
-      "Android tablet",
+      "Rotary phone, black",
       "NFC cards bag (printer)",
-      "Patient card",
-      "BG card",
+      "- Patient card",
+      "- BG card",
+      "Handheld scanner",
+      "Android tablet",
       "iPad mini (pacer)",
-      "Pacer power supply (TalentCell YB1206000-USB)",
+      "- Lightning cable",
+      "TalentCell pacer power supply (YB1206000-USB)",
       "- Charger",
-      "Lightning cable, pacer iPad",
-      "Medtronic 5388 (demonstration only)",
-      "USB power supply, spare",
-      "USB-C cords",
-      "USB-Lightning cords",
+      "Spare batteries and Sharpies box",
     ]
   },
   4: {
-    name: "Box 4 · Power Kit",
-    sub: "CV ECCO days only · table power, CardShark and learner phone charging",
+    name: "Box 4 · Power Box",
+    sub: "both days · Tote 3 on OH, Tote 2 on CV ECCO",
     items: [
-      "Table power cables (CardShark)",
-      "Phone chargers, one per table (learners charge phones all day)",
-      "USB-C cords",
-      "USB-Lightning cords",
+      "Orange extension cord (heavy duty, for the power strip)",
+      "Belkin power strip",
+      "Extension cords, assorted (both classes)",
+      "Table power cables (CardShark) [ECCO]",
     ]
   },
   5: {
@@ -352,8 +359,6 @@ const BOXES = {
       "Bag of chips",
       "Instruction pack",
       "Table stands",
-      "Nighthawk router",
-      "- Power cord",
     ]
   },
   6: {
@@ -421,6 +426,7 @@ const BOXES = {
       "Mini power strip for bleed rig",
       "Extension cord, bleed rig",
       "Epicardial wire",
+      "Pacer connector wire",
     ]
   },
   10: {
@@ -468,6 +474,17 @@ const BOXES = {
       "Wire cutter",
       "Cooley retractor",
       "Scalpel handle, #10 (no blade)",
+    ]
+  },
+  14: {
+    name: "Box 14 · ECCO Box",
+    sub: "CV ECCO days only",
+    items: [
+      "USB power supplies (3), learner phone charging",
+      "Nighthawk router",
+      "- Power cord",
+      "USB-C to USB-C cables, assorted",
+      "USB-C to Lightning cables, assorted",
     ]
   },
 };
@@ -618,8 +635,9 @@ function holderIn(day, boxId, rootId, path) {
 const onDay = (day, boxId) => boxId === day || !!holderIn(day, boxId);
 
 // Where a box travels, as shown under its name. With a day chosen, that day
-// only: "Packed in Tote 2", or nothing if loose. With no day chosen, one entry
-// per day that takes it: "OH day: in Tote 2 · CV ECCO day: loose".
+// only: "Packed in Tote 2", or nothing if loose. With no day chosen, every day
+// that takes it: "Tote 3 on OH day · Tote 2 on CV ECCO day". The same place on
+// both days is said once: "Tote 1 on both days".
 function placement(boxId, day) {
   if (DAYS[boxId]) return "";
   const link = k => '<a href="?b=' + encodeURIComponent(k) + '">' + esc(BOXES[k].name) + '</a>';
@@ -627,10 +645,13 @@ function placement(boxId, day) {
     const h = holderIn(day, boxId);
     return h && h !== day ? "Packed in " + link(h) : "";
   }
-  return Object.keys(DAYS).map(d => {
+  const days = Object.keys(DAYS);
+  const where = days.map(d => {
     const h = holderIn(d, boxId);
-    return h && DAYS[d].name + ": " + (h === d ? "loose" : "in " + link(h));
-  }).filter(Boolean).join(" · ");
+    return h && (h === d ? "Loose" : link(h));
+  });
+  if (where[0] && where.every(w => w === where[0])) return where[0] + " on both days";
+  return days.map((d, i) => where[i] && where[i] + " on " + DAYS[d].name).filter(Boolean).join(" · ");
 }
 
 const chip = d => '<span class="chip ' + d + '">' + esc(DAYS[d].tag) + '</span>';
